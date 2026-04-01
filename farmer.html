@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - AgroLink</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e8f5e9 50%, #fff8e1 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(124, 179, 66, 0.3);
+        }
+
+        .title {
+            font-size: 2em;
+            color: #2d5016;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            background: rgba(124, 179, 66, 0.2);
+            border: 2px solid #7cb342;
+            color: #2d5016;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(124, 179, 66, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2d5016;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: #fafafa;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #7cb342;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(124, 179, 66, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #7cb342 0%, #2d5016 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(124, 179, 66, 0.3);
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(124, 179, 66, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #d32f2f;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Farmer Dashboard</h1>
+            <button class="back-btn" onclick="goBack()">← Back</button>
+        </div>
+
+        <div class="success-message" id="successMsg">✓ Data saved successfully! Redirecting...</div>
+
+        <form onsubmit="handleFarmerSubmit(event)">
+            <div class="form-group">
+                <label for="farmerName">Farmer Name *</label>
+                <input type="text" id="farmerName" required placeholder="Enter your full name">
+                <div class="error" id="nameError">Name is required</div>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location *</label>
+                <input type="text" id="location" required placeholder="Enter your location">
+                <div class="error" id="locationError">Location is required</div>
+            </div>
+
+            <div class="form-group">
+                <label for="cropType">Crop Type *</label>
+                <input type="text" id="cropType" required placeholder="e.g., Rice, Tomato, Wheat">
+                <div class="error" id="cropError">Crop type is required</div>
+            </div>
+
+            <div class="form-group">
+                <label for="cropStatus">Crop Status *</label>
+                <select id="cropStatus" required>
+                    <option value="">Select status</option>
+                    <option value="Growing">Growing</option>
+                    <option value="Ready">Ready</option>
+                </select>
+                <div class="error" id="statusError">Status is required</div>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number *</label>
+                <input type="tel" id="contact" required placeholder="Enter your phone number">
+                <div class="error" id="contactError">Contact number is required</div>
+            </div>
+
+            <button type="submit" class="submit-btn">Enter Platform</button>
+        </form>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        function handleFarmerSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('farmerName').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const crop = document.getElementById('cropType').value.trim();
+            const status = document.getElementById('cropStatus').value;
+            const contact = document.getElementById('contact').value.trim();
+
+            if (!name || !location || !crop || !status || !contact) {
+                document.getElementById('nameError').style.display = name ? 'none' : 'block';
+                document.getElementById('locationError').style.display = location ? 'none' : 'block';
+                document.getElementById('cropError').style.display = crop ? 'none' : 'block';
+                document.getElementById('statusError').style.display = status ? 'none' : 'block';
+                document.getElementById('contactError').style.display = contact ? 'none' : 'block';
+                return;
+            }
+
+            const farmerData = {
+                name,
+                location,
+                crop,
+                status,
+                contact,
+                timestamp: new Date().toLocaleString()
+            };
+
+            localStorage.setItem('farmerData', JSON.stringify(farmerData));
+
+            document.getElementById('successMsg').style.display = 'block';
+
+            setTimeout(() => {
+                window.location.href = 'feed.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
